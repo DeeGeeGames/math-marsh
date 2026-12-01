@@ -86,7 +86,7 @@ async function build(): Promise<void> {
   const html = await readFile(htmlPath, 'utf8');
   const pwaHead = `<link rel="manifest" href="${withBasePath('/manifest.webmanifest')}">`;
   const registration = `<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', () => { navigator.serviceWorker.register('${withBasePath('/sw.js')}').catch(console.error); }); }</script>`;
-  const analytics = analyticsTagForBuild(basePath);
+  const analytics = analyticsTagForBuild(basePath, Bun.env.GA_MEASUREMENT_ID);
   await writeFile(htmlPath, html.replace('</head>', `${pwaHead}${analytics}${registration}</head>`));
 
   const files = (await Array.fromAsync(new Bun.Glob('**/*').scan({ cwd: distRoot, onlyFiles: true })))
