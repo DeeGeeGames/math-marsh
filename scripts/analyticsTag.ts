@@ -1,4 +1,3 @@
-export const ANALYTICS_MEASUREMENT_ID = 'G-G5S0RL2WSS';
 export const ANALYTICS_HOST = 'mathmarsh.deegeegames.com';
 
 // Desktop packaging sets BASE_PATH to a relative file URL base. The public site
@@ -7,10 +6,15 @@ const isDesktopBuild = function(basePath: string): boolean {
 	return basePath === './';
 };
 
-export const analyticsTagForBuild = function(basePath: string): string {
+export const analyticsTagForBuild = function(basePath: string, configuredId: string | undefined): string {
 	if (isDesktopBuild(basePath)) return '';
-	const measurementId = JSON.stringify(ANALYTICS_MEASUREMENT_ID);
-	const scriptSource = JSON.stringify(`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_MEASUREMENT_ID}`);
+	const id = configuredId?.trim();
+	if (!id) return '';
+	if (!/^G-[A-Z0-9]+$/.test(id)) {
+		throw new Error('GA_MEASUREMENT_ID must be a GA4 web stream measurement ID (G-…).');
+	}
+	const measurementId = JSON.stringify(id);
+	const scriptSource = JSON.stringify(`https://www.googletagmanager.com/gtag/js?id=${id}`);
 	const host = JSON.stringify(ANALYTICS_HOST);
 	return `<script>
 if (location.hostname === ${host} && !window.mathMarshDesktop) {
