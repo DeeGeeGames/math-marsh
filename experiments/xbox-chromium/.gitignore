@@ -1,0 +1,6 @@
+artifacts/
+host/bin/
+host/obj/
+checks/bin/
+checks/obj/
+*.user
