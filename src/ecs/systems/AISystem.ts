@@ -222,6 +222,7 @@ function processEnemyAI(
   const moved = newPixelPos.x !== enemyPos.x || newPixelPos.y !== enemyPos.y;
 
   if (moved) {
+    if (enemyData.behaviorType === 'guard') delete enemyData.guardMoveDue;
     if (enemyData.enemyType === 'frog') {
       startFrogGridMovement(ecs, enemy.id, currentGrid, { x: nextGridX, y: nextGridY }, newPixelPos.x, newPixelPos.y);
     } else {
@@ -344,6 +345,9 @@ function processRandomAI({ currentGrid, blocked, activeLilyPadCells, navGrid }: 
 function processGuardAI(ctx: AIContext): GridCell {
   const { enemy, currentGrid, activeLilyPadCells } = ctx;
   const enemyData = enemy.components.enemy;
+  const canSkipMove = !enemyData.guardMoveDue;
+  // A guard can skip one move, but must take an open step before it can skip again.
+  enemyData.guardMoveDue = true;
 
   if (!enemyData.guardPosition) {
     enemyData.guardPosition = { x: currentGrid.x, y: currentGrid.y };
@@ -357,7 +361,7 @@ function processGuardAI(ctx: AIContext): GridCell {
     return nextLilyPadStepTowards(ctx, guardPos);
   }
 
-  if (Math.random() >= GUARD_MOVE_CHANCE) return currentGrid;
+  if (canSkipMove && Math.random() >= GUARD_MOVE_CHANCE) return currentGrid;
 
   const availableMoves = adjacentLilyPadMoves(currentGrid, activeLilyPadCells, ctx.blocked, ctx.navGrid);
   const guardMoves = availableMoves.filter(step =>

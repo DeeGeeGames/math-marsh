@@ -101,6 +101,7 @@ export interface Components {
     waypoints?: Array<{ x: number, y: number }>;
     currentWaypoint?: number;
     guardPosition?: { x: number, y: number };
+    guardMoveDue?: boolean;
   };
   enemyElimination: {
     deathScale: number;

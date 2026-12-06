@@ -259,6 +259,31 @@ describe('enemy patrol progress', () => {
 });
 
 describe('lizard guard progress', () => {
+	test('a guard can wait once but then takes an open step before waiting again', async () => {
+		const random = spyOn(Math, 'random').mockReturnValue(0.5);
+		const { world, enemy, timer, position } = await createTelegraphWorld('lizard', 1, { behavior: 'guard' });
+		try {
+			advance(world, timer.duration + 0.03);
+			expect(enemy.components.position).toEqual(position);
+			expect(world.hasComponent(enemy.id, 'tween')).toBe(false);
+			const nextTimer = enemy.components.timers.enemyMove;
+			if (!nextTimer) throw new Error('Guard did not start its next cycle');
+
+			advance(world, nextTimer.duration + 0.8);
+			expect(enemy.components.position).not.toEqual(position);
+			const landingPosition = { ...enemy.components.position };
+			const afterLanding = enemy.components.timers.enemyMove;
+			if (!afterLanding) throw new Error('Guard did not resume after landing');
+
+			advance(world, afterLanding.duration + 0.03);
+			expect(enemy.components.position).toEqual(landingPosition);
+			expect(world.hasComponent(enemy.id, 'tween')).toBe(false);
+		} finally {
+			random.mockRestore();
+			await world.dispose();
+		}
+	});
+
 	[false, true].forEach(consumeReturnPad => {
 		test(consumeReturnPad
 			? 'relocates its guard area when consumed pads leave only outward moves'
