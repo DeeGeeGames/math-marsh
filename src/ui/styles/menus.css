@@ -42,13 +42,6 @@
   box-shadow: 0 5px 0 var(--ink);
 }
 
-.how-to-play-step {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.8rem;
-  align-items: start;
-}
-
 .how-to-play-step-number {
   display: grid;
   width: 2rem;
@@ -701,4 +694,80 @@ html[data-focus-navigation="true"] #settings-screen .input-prompts-slot { displa
   .settings-touch, .controller-prompt-setting { padding: 16px 20px; }
   .settings-shell > #back-to-menu-btn { margin-top: 18px; }
   .settings-shell .input-prompts-slot { margin-top: 12px; }
+}
+
+.tutorial-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vh, 20px);
+}
+
+.tutorial-overview .how-to-play-step {
+  position: relative;
+  display: block;
+  padding: 12px;
+}
+
+.tutorial-overview .how-to-play-step-number {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+@media (max-width: 767px) {
+  .tutorial-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial-overview .tutorial-picture {
+    height: min(8vh, 72px);
+  }
+
+  .tutorial-overview .how-to-play-step {
+    padding: 5px;
+  }
+}
+
+@media (max-height: 540px) {
+  .tutorial-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tutorial-overview .tutorial-picture {
+    height: 12vh;
+    margin: 0 auto;
+  }
+
+  .tutorial-overview .how-to-play-step {
+    padding: 3px;
+  }
+
+  .tutorial-overview .how-to-play-step-number {
+    display: none;
+  }
+}
+
+@media (max-width: 840px), (max-height: 540px) {
+  #how-to-play-screen .input-prompts-slot {
+    display: none;
+  }
+}
+
+@media (max-height: 660px) and (max-width: 639px) {
+  #how-to-play-screen .tutorial-actions {
+    flex-direction: row;
+    margin-top: 12px;
+  }
+
+  #how-to-play-screen .tutorial-actions button {
+    padding: 6px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-height: 540px) {
+  #how-to-play-screen .tutorial-shell {
+    max-width: 42rem;
+    padding-block: 4px;
+  }
 }

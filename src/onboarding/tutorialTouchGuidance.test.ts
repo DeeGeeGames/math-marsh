@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { createGameplayOnboardingSession } from './gameplayOnboarding';
+import { createGameplayOnboardingSession, tutorialSteps } from './gameplayOnboarding';
 import { shouldShowTutorialTouchGuidance, tutorialTouchGuidance } from './tutorialTouchGuidance';
 
 describe('tutorial touch guidance', () => {
@@ -16,7 +16,7 @@ describe('tutorial touch guidance', () => {
 			if (!session.active) throw new Error('Expected an active tutorial');
 			const guidance = tutorialTouchGuidance({ ...session, stepIndex: 2 });
 			expect(guidance?.action).toBe('eat');
-			expect(guidance?.copy).toContain('Once the fly arrives, tap that same pad again');
+			expect(guidance?.copy).toContain('Wait for the fly. Tap again');
 		}
 	});
 
@@ -29,9 +29,8 @@ describe('tutorial touch guidance', () => {
 	});
 
 	test('retains the equation selection order in the later tutorials', () => {
-		const session = createGameplayOnboardingSession('operandAndResult', true, { kind: 'previousScreen' });
-		if (!session.active) throw new Error('Expected an active tutorial');
-		expect(tutorialTouchGuidance({ ...session, stepIndex: 4 })?.copy)
-			.toContain('Always eat the missing number first, then the result.');
+		const steps = tutorialSteps('operandAndResult');
+		expect(steps[2]?.picture).toEqual([3, { pad: 5 }, null]);
+		expect(steps[4]?.picture).toEqual([3, 5, { pad: 8 }]);
 	});
 });

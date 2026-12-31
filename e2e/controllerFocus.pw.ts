@@ -309,7 +309,7 @@ test('tutorial controls support controller focus, later lessons, and keyboard na
     await expect(step).toHaveText(`Step ${index} of 5`);
     await pressButton(0);
   }
-  await expect(page.locator('#gameplay-onboarding-title')).toHaveText('Choose a number and a result');
+  await expect(page.locator('#gameplay-onboarding-title')).toHaveText('Fill both gaps');
   await pressActionKey(page, 'Enter');
   await expect(step).toHaveText('Step 2 of 5');
   await pressActionKey(page, 'ArrowLeft');
