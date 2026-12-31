@@ -57,9 +57,9 @@ export function createPlayingScreenSpec(actions: ScreenSpecActions): ScreenSpec 
       <section id="gameplay-onboarding" class="gameplay-onboarding hidden" aria-live="polite">
         <div class="gameplay-onboarding-copy">
           <p id="gameplay-onboarding-kicker" class="gameplay-onboarding-kicker">Step 1 of 5</p>
-          <h2 id="gameplay-onboarding-title">Move across the pond</h2>
-          <p id="gameplay-onboarding-copy">The fly moves from one lily pad to the next.</p>
-          <div id="tutorial-touch-guidance" hidden></div>
+          <h2 id="gameplay-onboarding-title"></h2>
+          <div id="tutorial-picture"></div>
+          <p id="gameplay-onboarding-copy"></p>
         </div>
         <div class="gameplay-onboarding-actions">
           <button id="tutorial-back-btn" type="button" class="btn-secondary ${BTN_CHROME} ${BTN_SIZE.md}">

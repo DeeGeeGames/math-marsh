@@ -7,28 +7,33 @@ export type GameplayOnboardingKind = 'basics' | 'operands' | 'operandAndResult';
 export const SCRIPTED_TUTORIAL_STEPS = [
   {
     id: 'move',
-    title: 'Move across the pond',
-    copy: 'The fly moves from one lily pad to the next.',
+    title: 'Fly to a pad',
+    copy: 'Arrows, D-pad or click',
+    picture: 'move',
   },
   {
     id: 'identifyTarget',
-    title: 'Find the number',
-    copy: 'Look at the equation. Find a lily pad with a number you need.',
+    title: 'Find 8',
+    copy: '',
+    picture: [3, 5, { pad: 8 }],
   },
   {
     id: 'eat',
-    title: 'Eat the number',
-    copy: 'The fly moves to that lily pad and eats the number.',
+    title: 'Eat 8',
+    copy: 'Eat button, Space or click again',
+    picture: 'eat',
   },
   {
     id: 'feedback',
-    title: 'See what happens',
-    copy: 'Right answers add time. A wrong answer costs time, but you can try again.',
+    title: 'Watch the clock!',
+    copy: 'More time or less time?',
+    picture: 'feedback',
   },
   {
     id: 'enemyDanger',
-    title: 'Stay away from animals',
-    copy: 'Pond animals cost time when they hit you. Watch where they move.',
+    title: 'Dodge the lizard or lose time!',
+    copy: '',
+    picture: 'danger',
   },
 ] as const;
 
@@ -36,55 +41,65 @@ export const OPERAND_TUTORIAL_STEPS = [
   {
     id: 'emptySpots',
     title: 'Find two numbers',
-    copy: 'This equation has two empty spots. You need two numbers to solve it.',
+    copy: 'Left to right',
+    picture: [null, null, 8],
   },
   {
     id: 'firstNumber',
-    title: 'Find the first number',
-    copy: 'Find 3 on the pond. It goes in the first empty spot.',
+    title: 'Find 3',
+    copy: '',
+    picture: [{ pad: 3 }, null, 8],
   },
   {
     id: 'eatFirstNumber',
-    title: 'Eat the first number',
-    copy: 'The fly eats 3. One empty spot is now filled.',
+    title: 'Eat 3',
+    copy: '',
+    picture: [{ pad: 3 }, null, 8],
   },
   {
     id: 'secondNumber',
-    title: 'Find the next number',
-    copy: 'Now find 5. It goes in the next empty spot.',
+    title: 'Now find 5',
+    copy: '',
+    picture: [3, { pad: 5 }, 8],
   },
   {
     id: 'finishEquation',
-    title: 'Finish the equation',
-    copy: 'The fly eats 5. The two numbers make 8, so the equation is done.',
+    title: 'Eat 5',
+    copy: '',
+    picture: [3, { pad: 5 }, 8],
   },
 ] as const;
 
 export const OPERAND_AND_RESULT_TUTORIAL_STEPS = [
   {
     id: 'emptySpots',
-    title: 'Choose a number and a result',
-    copy: 'The first number is already filled in. Choose the missing number, then choose the result.',
+    title: 'Fill both gaps',
+    copy: 'Left to right',
+    picture: [3, null, null],
   },
   {
     id: 'firstNumber',
-    title: 'Find the missing number',
-    copy: 'Find 5 on the pond. It goes after the plus sign: 3 + 5.',
+    title: 'Find 5',
+    copy: '',
+    picture: [3, { pad: 5 }, null],
   },
   {
     id: 'eatFirstNumber',
-    title: 'Eat the missing number',
-    copy: 'The fly eats 5. Now 3 + 5 is filled in, but the result is still empty.',
+    title: 'Eat 5',
+    copy: '',
+    picture: [3, { pad: 5 }, null],
   },
   {
     id: 'secondNumber',
-    title: 'Find the result',
-    copy: '3 + 5 makes 8. Find 8 to fill the spot after the equals sign.',
+    title: 'Now find 8',
+    copy: '',
+    picture: [3, 5, { pad: 8 }],
   },
   {
     id: 'finishEquation',
-    title: 'Finish the equation',
-    copy: 'The fly eats 8 to finish 3 + 5 = 8. Always eat the missing number first, then the result.',
+    title: 'Eat 8',
+    copy: '5 first, then 8',
+    picture: [3, 5, { pad: 8 }],
   },
 ] as const;
 
@@ -194,9 +209,13 @@ const TUTORIAL_HUD_LABELS = {
   operandAndResult: 'Learn Level 3',
 } as const;
 
+type Slot = number | { readonly pad: number } | null;
+export type TutorialPicture = 'move' | 'eat' | 'feedback' | 'danger' | readonly [Slot, Slot, Slot];
+type TutorialStep = Readonly<{ id: string; title: string; copy: string; picture: TutorialPicture }>;
+
 export function tutorialSteps(
   kind: GameplayOnboardingKind,
-): ReadonlyArray<{ id: string; title: string; copy: string }> {
+): readonly TutorialStep[] {
   return TUTORIAL_STEPS[kind];
 }
 

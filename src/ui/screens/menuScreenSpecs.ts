@@ -1,3 +1,4 @@
+import { tutorialPicture } from '../../onboarding/tutorialPicture';
 import { selectedStartingLevel } from '../../ecs/levelSelectionCheat';
 import { BOARD_SIZES } from '../../ecs/boardGeometry';
 import { GAME_CONFIG } from '../../config';
@@ -54,22 +55,9 @@ const OPERATION_SYMBOLS: Record<EquationOperation, string> = {
 };
 
 const HOW_TO_PLAY_STEPS = [
-  {
-    title: 'Read the equation',
-    description: 'Look at the equation above the pond. Empty spots show the numbers you need.',
-  },
-  {
-    title: 'Move to a number',
-    description: 'Tap or click anywhere on the pond to fly there, or use the arrows or D-pad to move one space at a time.',
-  },
-  {
-    title: 'Eat the number',
-    description: 'Once the fly arrives, tap or click it again, or press Eat. Fill empty spots from left to right.',
-  },
-  {
-    title: 'Stay safe',
-    description: 'Correct answers add time. Wrong answers and animal hits cost time. Keep solving to stay in the pond.',
-  },
+  { title: 'What’s missing?', picture: [3, 5, null] },
+  { title: 'Eat 8', picture: 'eat' },
+  { title: 'Dodge the lizard or lose time!', picture: 'danger' },
 ] as const;
 
 function howToPlayStep(
@@ -77,11 +65,11 @@ function howToPlayStep(
   index: number,
 ): TemplateResult {
   return html`
-    <li class="how-to-play-step p-3 sm:p-4 md:p-5 rounded-xl">
+    <li class="how-to-play-step rounded-xl">
       <span class="how-to-play-step-number" aria-hidden="true">${index + 1}</span>
       <div>
         <h2 class="text-base md:text-xl font-semibold mb-1">${step.title}</h2>
-        <p class="text-sm md:text-base opacity-90">${step.description}</p>
+        ${tutorialPicture(step.picture)}
       </div>
     </li>
   `;
@@ -529,19 +517,15 @@ export function createHowToPlayScreenSpec(actions: ScreenSpecActions): ScreenSpe
     id: 'how-to-play-screen',
     className: `${OVERLAY_BASE} app-background`,
     html: html`
-      <div class="text-center max-w-sm md:max-w-4xl w-full px-4 md:px-8 py-4 sm:py-6 md:py-8 landscape:py-3">
+      <div class="tutorial-shell text-center max-w-sm md:max-w-4xl w-full px-4 md:px-8 py-4 sm:py-6 md:py-8 landscape:py-3">
         <h1 class="pond-title text-2xl sm:text-3xl md:text-5xl landscape:text-2xl landscape:md:text-3xl font-bold mb-2 sm:mb-3 md:mb-4 text-gold drop-shadow-lg">
           How to Play
         </h1>
-        <p class="text-sm sm:text-base md:text-xl mb-4 sm:mb-5 md:mb-7 opacity-90 leading-relaxed">
-          Eat the right numbers to solve the equation. Stay away from pond animals.
-        </p>
-
-        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5 text-left">
+        <ol class="tutorial-overview">
           ${HOW_TO_PLAY_STEPS.map(howToPlayStep)}
         </ol>
 
-        <div class="flex flex-col sm:flex-row gap-3 justify-center mt-4 md:mt-7 landscape:mt-3">
+        <div class="tutorial-actions flex flex-col sm:flex-row gap-3 justify-center mt-4 md:mt-7 landscape:mt-3">
           <button @click=${actions.startTutorial} class="btn-success ${BTN_CHROME} ${BTN_SIZE.lg} w-full sm:w-auto">
             Play Tutorial
           </button>

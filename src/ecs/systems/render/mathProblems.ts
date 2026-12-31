@@ -9,6 +9,7 @@ import type { RenderMargins } from '../../boardGeometry';
 import type { EquationValueTarget } from './objective';
 
 const cell = GAME_CONFIG.GRID.CELL_SIZE;
+const lilyPadRotation = -0.18;
 const lilyPadRadius = cell * 0.38;
 const BURST_PARTICLE_COUNT = 10;
 
@@ -85,7 +86,7 @@ function lilyPadMotion(problem: MathProblemEntity, currentTime: number, dip = 0)
   return {
     centerX: center.x,
     centerY: center.y + Math.sin(currentTime * 0.0011 + phase) * 1.8 + dip * 8,
-    rotation: -0.18 + Math.sin(currentTime * 0.0007 + phase) * 0.025,
+    rotation: lilyPadRotation + Math.sin(currentTime * 0.0007 + phase) * 0.025,
   };
 }
 
@@ -173,6 +174,19 @@ function consumptionProgress(startedAt: number, currentTime: number): number {
   return clamp((currentTime - startedAt) / ANSWER_CONSUMPTION_DURATION_MS);
 }
 
+export function drawTimeAdjustmentLabel(ctx: CanvasRenderingContext2D, seconds: number): void {
+  const text = `${seconds > 0 ? '+' : ''}${seconds}`;
+  ctx.font = 'bold 32px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 7;
+  ctx.strokeStyle = 'rgba(9, 41, 44, 0.95)';
+  ctx.strokeText(text, 0, 0);
+  ctx.fillStyle = seconds > 0 ? '#b7ff88' : '#ff9c8f';
+  ctx.fillText(text, 0, 0);
+}
+
 export function drawTimeAdjustmentFlights(
   ctx: CanvasRenderingContext2D,
   adjustments: readonly { components: { timeAdjustment: Components['timeAdjustment'] } }[],
@@ -192,20 +206,10 @@ export function drawTimeAdjustmentFlights(
     const y = source.y + margins.top + (target.y - source.y - margins.top) * travel
       - (reducedMotion ? 0 : Math.sin(numberProgress * Math.PI) * cell * 0.34);
     const scale = reducedMotion ? 1 : 1 + Math.sin(numberProgress * Math.PI) * 0.52;
-    const text = `${timeAdjustment.seconds > 0 ? '+' : ''}${timeAdjustment.seconds}`;
-
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(scale, scale);
-    ctx.font = 'bold 32px Arial';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = 'rgba(9, 41, 44, 0.95)';
-    ctx.strokeText(text, 0, 0);
-    ctx.fillStyle = timeAdjustment.seconds > 0 ? '#b7ff88' : '#ff9c8f';
-    ctx.fillText(text, 0, 0);
+    drawTimeAdjustmentLabel(ctx, timeAdjustment.seconds);
     ctx.restore();
   });
 }
@@ -505,6 +509,35 @@ export const drawMathProblemLilyPads = (
   ctx.restore();
 };
 
+const setPadFont = function(ctx: CanvasRenderingContext2D): void {
+  ctx.font = 'bold 32px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+};
+
+const drawPadNumber = function(
+  ctx: CanvasRenderingContext2D,
+  value: number,
+  x: number,
+  y: number,
+  emphasis: boolean,
+): void {
+  const text = value.toString();
+  ctx.strokeStyle = 'rgba(12, 54, 28, 0.9)';
+  ctx.lineWidth = 7;
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = emphasis ? '#e0f2fe' : '#fff7c6';
+  ctx.fillText(text, x, y);
+};
+
+export const drawNumberedPad = function(ctx: CanvasRenderingContext2D, value: number): void {
+  ctx.save();
+  setPadFont(ctx);
+  drawLilyPad(ctx, cell / 2, cell / 2, lilyPadRotation);
+  drawPadNumber(ctx, value, cell / 2, cell / 2, false);
+  ctx.restore();
+};
+
 export const drawMathProblemNumbers = (
   ctx: CanvasRenderingContext2D,
   mathProblems: MathProblemEntity[],
@@ -513,23 +546,13 @@ export const drawMathProblemNumbers = (
   reducedMotion = false,
 ): void => {
   ctx.save();
-  ctx.font = 'bold 32px Arial';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
+  setPadFont(ctx);
   forEachVisibleMathProblem(mathProblems, problem => {
     const response = equationMode
       ? partialSelectionPresentation(equationMode, problem.id, currentTime, reducedMotion)
       : { dip: 0, scale: 1, emphasis: 0 };
     const motion = lilyPadMotion(problem, reducedMotion ? 0 : currentTime, response.dip);
-    const text = problem.components.mathProblem.value.toString();
-
-    ctx.strokeStyle = 'rgba(12, 54, 28, 0.9)';
-    ctx.lineWidth = 7;
-    ctx.strokeText(text, motion.centerX, motion.centerY);
-
-    ctx.fillStyle = response.emphasis > 0 ? '#e0f2fe' : '#fff7c6';
-    ctx.fillText(text, motion.centerX, motion.centerY);
+    drawPadNumber(ctx, problem.components.mathProblem.value, motion.centerX, motion.centerY, response.emphasis > 0);
   });
 
   ctx.restore();
