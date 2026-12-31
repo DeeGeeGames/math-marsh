@@ -56,9 +56,8 @@ const OPERATION_SYMBOLS: Record<EquationOperation, string> = {
 
 const HOW_TO_PLAY_STEPS = [
   { title: 'What’s missing?', picture: [3, 5, null] },
-  { title: 'Fly to 8', picture: 'flyToEight' },
   { title: 'Eat 8', picture: 'eat' },
-  { title: 'Dodge the lizard!', picture: 'danger' },
+  { title: 'Dodge the lizard or lose time!', picture: 'danger' },
 ] as const;
 
 function howToPlayStep(

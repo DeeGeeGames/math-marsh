@@ -698,14 +698,14 @@ html[data-focus-navigation="true"] #settings-screen .input-prompts-slot { displa
 
 .tutorial-overview {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(10px, 2vh, 20px);
 }
 
 .tutorial-overview .how-to-play-step {
   position: relative;
   display: block;
-  padding: 12px;
+  padding: 14px 5px;
 }
 
 .tutorial-overview .how-to-play-step-number {
@@ -714,13 +714,20 @@ html[data-focus-navigation="true"] #settings-screen .input-prompts-slot { displa
   left: 8px;
 }
 
+@media (min-width: 768px) {
+  .tutorial-overview .how-to-play-step-number {
+    position: static;
+    margin: 0 auto 8px;
+  }
+}
+
 @media (max-width: 767px) {
   .tutorial-overview {
     grid-template-columns: 1fr;
   }
 
   .tutorial-overview .tutorial-picture {
-    height: min(8vh, 72px);
+    height: min(11vh, 96px);
   }
 
   .tutorial-overview .how-to-play-step {
@@ -730,11 +737,11 @@ html[data-focus-navigation="true"] #settings-screen .input-prompts-slot { displa
 
 @media (max-height: 540px) {
   .tutorial-overview {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .tutorial-overview .tutorial-picture {
-    height: 12vh;
+    height: 22vh;
     margin: 0 auto;
   }
 
@@ -769,5 +776,11 @@ html[data-focus-navigation="true"] #settings-screen .input-prompts-slot { displa
   #how-to-play-screen .tutorial-shell {
     max-width: 42rem;
     padding-block: 4px;
+  }
+}
+
+@media (max-width: 767px) and (min-height: 541px) {
+  .tutorial-overview h2 {
+    padding-inline: 36px;
   }
 }

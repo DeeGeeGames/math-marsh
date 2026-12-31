@@ -31,8 +31,8 @@ export const SCRIPTED_TUTORIAL_STEPS = [
   },
   {
     id: 'enemyDanger',
-    title: 'Dodge the lizard!',
-    copy: 'Hits cost time.',
+    title: 'Dodge the lizard or lose time!',
+    copy: '',
     picture: 'danger',
   },
 ] as const;
@@ -210,7 +210,7 @@ const TUTORIAL_HUD_LABELS = {
 } as const;
 
 type Slot = number | { readonly pad: number } | null;
-export type TutorialPicture = 'flyToEight' | 'move' | 'eat' | 'feedback' | 'danger' | readonly [Slot, Slot, Slot];
+export type TutorialPicture = 'move' | 'eat' | 'feedback' | 'danger' | readonly [Slot, Slot, Slot];
 type TutorialStep = Readonly<{ id: string; title: string; copy: string; picture: TutorialPicture }>;
 
 export function tutorialSteps(
